@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페이지 사이 - 온라인 교환독서</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">📖</span>
+        <span class="logo-text">페이지 사이</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#home" class="nav-link" id="nav-home">홈</a>
+        <a href="#books" class="nav-link" id="nav-books">책 둘러보기</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app">
+    
+    <!-- 1. LANDING & BOOK LIST VIEW -->
+    <section id="home-view" class="view active">
+      <!-- Landing Hero -->
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="tagline">온라인 교환독서 플랫폼</div>
+          <h1>같은 페이지에서<br>다른 사람의 생각을 만나는 곳</h1>
+          <p class="hero-description">
+            “같은 페이지에서 다른 사람의 생각을 만나는 온라인 교환독서”
+          </p>
+          <a href="#books" class="cta-button">책 둘러보기</a>
+        </div>
+        <div class="hero-visual">
+          <div class="floating-pages">
+            <div class="page-card p1">📖 12p "새는 알에서 나오려고 투쟁한다..."</div>
+            <div class="page-card p2">✨ 45p "가장 중요한 것은 눈에 보이지 않아..."</div>
+            <div class="page-card p3">✍️ 120p "아침에 눈을 뜨니 한 마리의 벌레로..."</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book List Section -->
+      <div id="books" class="section-container">
+        <div class="section-header">
+          <h2>교환독서 서재</h2>
+          <p class="section-subtitle">현재 함께 읽고 있는 책들입니다. 페이지 속 흔적을 나누어 보세요.</p>
+        </div>
+        
+        <div class="book-grid" id="book-list-container">
+          <!-- Dynamically generated book cards will go here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BOOK DETAIL VIEW -->
+    <section id="book-detail-view" class="view">
+      <div class="back-nav">
+        <a href="#home" class="back-button">← 홈으로 돌아가기</a>
+      </div>
+
+      <div class="book-detail-container" id="book-detail-container">
+        <!-- Dynamically generated book details will go here -->
+      </div>
+    </section>
+
+    <!-- 3. PAGE COMMENT VIEW & COMMENT FORM -->
+    <section id="page-comments-view" class="view">
+      <div class="back-nav">
+        <a href="#" id="back-to-book-btn" class="back-button">← 책 상세 정보로 돌아가기</a>
+      </div>
+
+      <div class="comments-layout">
+        <!-- Left Side: Comments List -->
+        <div class="comments-list-section">
+          <div class="page-info-header" id="page-info-header">
+            <!-- Dynamically generated page info -->
+          </div>
+          
+          <div class="comments-list" id="comments-list">
+            <!-- Dynamically generated comments will go here -->
+          </div>
+        </div>
+
+        <!-- Right Side: Writing Form -->
+        <div class="comment-form-section">
+          <div class="form-card">
+            <h3>이 페이지에 생각 남기기</h3>
+            <p class="form-desc">이 구절에 대한 감상, 질문, 혹은 해석을 다른 독자들과 나누어 보세요.</p>
+            
+            <form id="comment-form">
+              <div class="form-group">
+                <label for="form-display-name">작성자 닉네임</label>
+                <input type="text" id="form-display-name" required placeholder="독자 이름을 입력해주세요">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="form-comment-type">글 머리말</label>
+                  <select id="form-comment-type" required>
+                    <option value="감상">감상</option>
+                    <option value="질문">질문</option>
+                    <option value="해석">해석</option>
+                    <option value="내 경험">내 경험</option>
+                    <option value="밑줄 이유">밑줄 이유</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-spoiler-level">스포일러 여부</label>
+                  <select id="form-spoiler-level" required>
+                    <option value="스포일러 없음">스포일러 없음</option>
+                    <option value="이후 페이지 언급">이후 페이지 언급</option>
+                    <option value="결말 스포일러">결말 스포일러</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-quote">기억하고 싶은 구절 (선택)</label>
+                <input type="text" id="form-quote" placeholder="책 속의 텍스트나 문장을 적어주세요">
+              </div>
+
+              <div class="form-group">
+                <label for="form-body">내용</label>
+                <textarea id="form-body" required rows="5" placeholder="이 페이지에서 든 생각이나 의견을 자유롭게 적어주세요."></textarea>
+              </div>
+
+              <button type="submit" class="submit-button">댓글 등록하기</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>© 2026 페이지 사이 - 같은 페이지에서 나눈 독서의 흔적들</p>
+  </footer>
+
+  <!-- App Logic Javascript -->
+  <script src="app.js" defer></script>
+</body>
+</html>
